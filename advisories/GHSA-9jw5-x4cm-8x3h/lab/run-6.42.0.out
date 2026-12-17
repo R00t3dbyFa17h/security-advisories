@@ -1,0 +1,12 @@
+=== check mode (expect VULNERABLE) ===
+
+  GHSA-9jw5-x4cm-8x3h  |  Statamic asset overwrite with upload-only permission
+  statamic/cms < 5.74.8 / < 6.44.3                     @R00t3dbyFa17h
+
+[*] logging in to the Control Panel as uploader@lab.test
+[+] logged in
+[*] current site.js: 61 bytes, sha256 5a15d1b2c23cc58b...
+[*] control: edit the asset's metadata (needs 'edit') -> HTTP 403 (user cannot edit this asset, as expected)
+[*] control: upload same name without option -> HTTP 409 (file exists)
+[+] VULNERABLE: option=overwrite accepted (HTTP 200) for a user who cannot edit the asset
+[+] content re-uploaded unchanged, nothing was modified
